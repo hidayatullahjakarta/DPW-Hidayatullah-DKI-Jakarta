@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPW Hidayatullah DKI Jakarta - Jadwal Adzan DKI Jakarta</title>
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0F0D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hidayatullah DKI">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#0A0F0D;}
+  .arab{font-family:'Amiri',serif;direction:rtl;}
+  .gold-text{background:linear-gradient(135deg,#FDE68A,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .gold-bg{background:linear-gradient(135deg,#FDE68A,#F59E0B);}
+  .glass{background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);}
+  .card-dark{background:#151D1A;border:1px solid #24332E;}
+  .sholat-active{background:linear-gradient(135deg,#FDE68A,#F59E0B) !important;color:#000 !important;}
+  .sholat-active span{color:#000 !important;}
+  .tab-active{background:#FDE68A !important;color:#000 !important;}
+  .float{animation:float 3s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body class="flex justify-center px-3 py-3">
+<div class="w-full max-w-[430px] pb-6">
+
+  <!-- ============ LOGO ATAS + HEADER APLIKASI ============ -->
+  <div class="bg-gradient-to-b from-[#1C2E27] via-[#0F1A16] to-[#0A0F0D] rounded-[2rem] p-5 text-white relative overflow-hidden border border-[#2A3A33]">
+    <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#FDE68A] to-transparent"></div>
+    <div class="absolute -right-4 -top-2 text-[100px] opacity-[0.06]">🕌</div>
+
+    <!-- LOGO DI SAMPING TULISAN DPW -->
+    <div class="flex items-center gap-3 relative">
+      <!-- LOGO UTAMA - file logo.png -->
+      <img src="logo.png" alt="Logo DPW Hidayatullah DKI Jakarta" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex'" class="w-[62px] h-[62px] rounded-2xl object-cover ring-2 ring-[#FDE68A]/60 shadow-lg shrink-0 bg-white">
+      <!-- FALLBACK KALAU logo.png BELUM DI-UPLOAD -->
+      <div id="logoFallback" class="w-[62px] h-[62px] bg-[#FDE68A] rounded-2xl items-center justify-center text-[32px] hidden shrink-0">🕌</div>
+      <div class="flex-1">
+        <p class="font-extrabold text-[19px] leading-[1.1]">DPW HIDAYATULLAH<br><span class="gold-text">DKI JAKARTA</span></p>
+        <p class="text-white/60 text-[11px] font-semibold">Jadwal Adzan • Wilayah DKI Jakarta</p>
+      </div>
+      <span class="bg-[#FDE68A] text-black text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0">● LIVE</span>
+    </div>
+
+    <!-- TANGGAL -->
+    <div class="glass rounded-xl px-3 py-2.5 mt-4 flex justify-between items-center text-[12px] font-bold relative">
+      <span>📅 14 Desember 2026 M</span><span class="text-[#FDE68A]">05 Rajab 1448 H</span>
+    </div>
+
+    <!-- AYAT -->
+    <div class="text-center mt-4 relative">
+      <p class="arab text-[24px] leading-relaxed text-white/90">حَيَّ عَلَى الصَّلَاةِ • حَيَّ عَلَى الْفَلَاحِ</p>
+      <p class="text-[12px] text-white/60 mt-1">"Marilah Sholat, Marilah Menuju Kemenangan"<br><span class="text-[#FDE68A] font-bold">— Seruan Adzan —</span></p>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="bg-[#0A0F0D]/80 border border-[#FDE68A]/30 rounded-2xl p-4 mt-4 text-center relative">
+      <p class="text-[10px] tracking-[0.25em] text-white/50 font-bold">SHOLAT BERIKUTNYA • DKI JAKARTA</p>
+      <h1 id="nextSholat" class="font-extrabold text-[24px] mt-1">Dzuhur • 11:53 WIB</h1>
+      <p id="countdown" class="font-extrabold text-[52px] leading-none mt-1 gold-text">--:--:--</p>
+      <p class="text-[11px] text-white/50 mt-1">Menuju waktu adzan • Metode Kemenag RI</p>
+      <div class="flex gap-2 mt-4">
+        <button onclick="putarAdzan()" class="flex-1 gold-bg text-black py-3 rounded-full font-extrabold text-sm">🔊 Putar Adzan</button>
+        <button onclick="document.getElementById('jadwalSection').scrollIntoView({behavior:'smooth'})" class="flex-1 glass py-3 rounded-full font-bold text-sm text-white">📋 Lihat Jadwal</button>
+      </div>
+      <audio id="audioAdzan" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    </div>
+
+    <!-- INFO CEPAT -->
+    <div class="grid grid-cols-3 gap-2 mt-3 text-center relative">
+      <div class="glass rounded-xl p-2"><p class="text-[10px] text-white/50 font-bold">IMSAK</p><p id="imsakText" class="font-extrabold text-white">04:10</p></div>
+      <div class="glass rounded-xl p-2"><p class="text-[10px] text-white/50 font-bold">TERBIT</p><p id="terbitText" class="font-extrabold text-white">05:34</p></div>
+      <div class="glass rounded-xl p-2"><p class="text-[10px] text-white/50 font-bold">DHUHA</p><p id="dhuhaText" class="font-extrabold text-[#FDE68A]">06:02</p></div>
+    </div>
+  </div>
+
+  <!-- ============ JADWAL LENGKAP ============ -->
+  <div id="jadwalSection" class="card-dark rounded-[1.5rem] p-4 mt-3">
+    <div class="flex justify-between items-center">
+      <h2 class="font-extrabold text-white text-[17px]">🕌 Jadwal Adzan Hari Ini</h2>
+      <span class="bg-[#FDE68A]/15 text-[#FDE68A] text-[11px] font-bold px-2 py-1 rounded-full">DKI Jakarta</span>
+    </div>
+    <p class="text-[11px] text-white/40 font-semibold mt-1">14 Desember 2026 • Sumber: Kemenag RI • Kota Jakarta</p>
+    <div id="jadwalList" class="mt-3 space-y-2"></div>
+    <div class="bg-[#FDE68A]/10 border border-[#FDE68A]/20 rounded-xl p-3 mt-3 flex items-center gap-2">
+      <span class="text-2xl">💡</span>
+      <p class="text-[12px] text-[#FDE68A] font-semibold leading-snug">Aktifkan notifikasi agar tidak ketinggalan adzan. Jadwal otomatis update setiap hari.</p>
+    </div>
+  </div>
+
+  <!-- ============ MENU TAB ============ -->
+  <div class="flex gap-2 mt-3 overflow-x-auto pb-1">
+    <button onclick="showTab('qiblat',this)" class="tab-btn tab-active bg-[#1A2E26] text-white px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap border border-white/10">🧭 Kiblat</button>
+    <button onclick="showTab('quran',this)" class="tab-btn bg-[#1A2E26] text-white px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap border border-white/10">📖 Al-Qur'an</button>
+    <button onclick="showTab('doa',this)" class="tab-btn bg-[#1A2E26] text-white px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap border border-white/10">🤲 Doa</button>
+    <button onclick="showTab('catatan',this)" class="tab-btn bg-[#1A2E26] text-white px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap border border-white/10">✅ Sholatku</button>
+    <button onclick="showTab('info',this)" class="tab-btn bg-[#1A2E26] text-white px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap border border-white/10">ℹ️ DPW</button>
+  </div>
+
+  <!-- TAB KIBLAT -->
+  <div id="tab-qiblat" class="tab-content card-dark rounded-[1.5rem] p-5 mt-3 text-center">
+    <h3 class="font-extrabold text-lg text-white">Arah Kiblat DKI Jakarta</h3>
+    <p class="text-xs text-white/50">295° Barat Laut • Jarak ke Ka'bah ± 7.906 km</p>
+    <div class="w-[190px] h-[190px] mx-auto mt-4 relative bg-[#0A0F0D] rounded-full border-2 border-[#FDE68A]/40 flex items-center justify-center">
+      <div class="text-[60px]">🧭</div>
+      <span class="absolute top-1 text-[10px] font-bold text-white/60">U</span><span class="absolute bottom-1 text-[10px] font-bold text-white/60">S</span><span class="absolute left-2 text-[10px] font-bold text-white/60">B</span><span class="absolute right-2 text-[10px] font-bold text-white/60">T</span>
+      <span class="absolute top-5 right-6 bg-[#FDE68A] text-black text-[10px] font-bold px-2 py-0.5 rounded-full">KA'BAH 🕋</span>
+    </div>
+    <a href="https://www.google.com/maps/search/masjid+Hidayatullah+Jakarta" target="_blank" class="block gold-bg text-black py-3 rounded-full font-extrabold mt-4 text-sm">🕌 Cari Masjid Terdekat</a>
+  </div>
+
+  <!-- TAB QURAN -->
+  <div id="tab-quran" class="tab-content hidden card-dark rounded-[1.5rem] p-4 mt-3">
+    <h3 class="font-extrabold text-lg text-white">📖 Al-Qur'an • Juz 30</h3>
+    <input id="cariSurah" oninput="filterSurah()" placeholder="Cari: Al-Fatihah, Yasin..." class="w-full bg-white/[0.06] border border-white/10 rounded-full px-4 py-2.5 text-sm outline-none text-white placeholder:text-white/40 mt-3">
+    <div id="listSurah" class="mt-3 space-y-2"></div>
+    <div id="isiSurah" class="hidden mt-3 border-t border-white/10 pt-3">
+      <div class="flex justify-between items-center"><h4 id="namaSurahBuka" class="font-extrabold text-white"></h4><button onclick="tutupSurah()" class="text-xs bg-white/10 text-white px-3 py-1 rounded-full font-bold">Tutup ✕</button></div>
+      <p id="teksSurah" class="arab text-[22px] leading-loose mt-2 text-right text-white"></p>
+      <p id="artiSurah" class="text-sm text-white/60 mt-2"></p>
+      <button onclick="putarMurottal()" class="w-full gold-bg text-black py-2.5 rounded-full font-extrabold mt-3 text-sm">▶️ Putar Murottal</button>
+      <audio id="audioQuran" controls class="w-full mt-2"></audio>
+    </div>
+  </div>
+
+  <!-- TAB DOA -->
+  <div id="tab-doa" class="tab-content hidden card-dark rounded-[1.5rem] p-4 mt-3">
+    <h3 class="font-extrabold text-lg text-white">🤲 Doa & Dzikir Harian</h3>
+    <div class="space-y-3 mt-3">
+      <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-3"><p class="font-extrabold text-sm text-white">Doa Setelah Adzan</p><p class="arab text-right text-lg mt-1 leading-loose text-white/90">اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ...</p><p class="text-xs text-white/50 mt-1">Ya Allah, Tuhan pemilik seruan yang sempurna...</p><button onclick="bacaDoa('Doa setelah adzan')" class="text-xs gold-bg text-black px-3 py-1.5 rounded-full font-bold mt-1">🔊 Dengarkan</button></div>
+      <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-3"><p class="font-extrabold text-sm text-white">Doa Bangun Tidur</p><p class="arab text-right text-lg mt-1 text-white/90">اَلْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا...</p></div>
+      <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-3"><p class="font-extrabold text-sm text-white">Doa Sebelum Makan</p><p class="arab text-right text-lg mt-1 text-white/90">بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ</p></div>
+      <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-3"><p class="font-extrabold text-sm text-white">Dzikir Pagi: Ayat Kursi</p><p class="arab text-right text-lg mt-1 text-white/90">اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...</p><button onclick="hitungDzikir(this)" class="text-xs bg-white text-black px-3 py-1.5 rounded-full font-bold mt-1">Tasbih: <span>0</span> / 33 • Tap</button></div>
+    </div>
+  </div>
+
+  <!-- TAB CATATAN -->
+  <div id="tab-catatan" class="tab-content hidden card-dark rounded-[1.5rem] p-4 mt-3">
+    <h3 class="font-extrabold text-lg text-white">✅ Catatan Sholat Hari Ini</h3>
+    <p class="text-xs text-white/50">14 Des 2026 • Tersimpan otomatis di HP</p>
+    <div id="checklistSholat" class="mt-3 space-y-2"></div>
+    <div class="bg-white/[0.05] rounded-xl p-3 mt-3 text-center border border-white/10"><p class="font-extrabold text-white" id="progressSholat">0 / 5 Sholat</p><div class="bg-white/10 h-2 rounded-full mt-1 overflow-hidden"><div id="barSholat" class="bg-[#FDE68A] h-full" style="width:0%"></div></div><p class="text-xs text-white/40 mt-1">Semangat! Sholat tepat waktu = kunci keberkahan 🤲</p></div>
+  </div>
+
+  <!-- TAB INFO DPW -->
+  <div id="tab-info" class="tab-content hidden card-dark rounded-[1.5rem] p-4 mt-3">
+    <div class="flex items-center gap-3">
+      <img src="logo.png" onerror="this.style.display='none'" class="w-12 h-12 rounded-xl object-cover bg-white">
+      <div><h3 class="font-extrabold text-white">DPW Hidayatullah DKI Jakarta</h3><p class="text-xs text-white/50">Dakwah • Pendidikan • Sosial • Pemberdayaan Umat</p></div>
+    </div>
+    <p class="text-sm text-white/60 mt-3 leading-relaxed">Dewan Pengurus Wilayah Hidayatullah DKI Jakarta. Melayani dakwah, pendidikan, sosial & pemberdayaan umat di wilayah DKI Jakarta.</p>
+    <div class="space-y-2 mt-3 text-sm font-semibold text-white">
+      <div class="bg-white/[0.05] p-3 rounded-xl border border-white/10">📍 DKI Jakarta • Pusat, Utara, Selatan, Timur, Barat, Kep. Seribu</div>
+      <div class="bg-white/[0.05] p-3 rounded-xl border border-white/10">📅 14 Desember 2026 M / 05 Rajab 1448 H</div>
+      <div class="bg-white/[0.05] p-3 rounded-xl border border-white/10">🕌 Metode: Kemenag RI • Kota Jakarta • WIB</div>
+      <div class="bg-white/[0.05] p-3 rounded-xl border border-white/10">📖 Program: Tahfidz, Kajian Rutin, Dakwah, Pendidikan</div>
+    </div>
+    <div class="flex gap-2 mt-3">
+      <a href="https://www.google.com/maps/search/DPW+Hidayatullah+DKI+Jakarta" target="_blank" class="flex-1 text-center glass py-3 rounded-full font-bold text-sm text-white">📍 Maps</a>
+      <button onclick="installApp()" class="flex-1 gold-bg text-black py-3 rounded-full font-extrabold text-sm">📱 Install App</button>
+    </div>
+  </div>
+
+  <!-- FOOTER + LOGO BAWAH -->
+  <div class="card-dark rounded-[1.5rem] p-4 mt-3 text-center">
+    <img src="logo.png" onerror="this.style.display='none'" class="w-14 h-14 rounded-2xl object-cover mx-auto bg-white ring-2 ring-[#FDE68A]/40">
+    <p class="font-extrabold text-white mt-2">DPW HIDAYATULLAH DKI JAKARTA</p>
+    <p class="text-xs text-white/50">Jadwal Adzan Wilayah DKI Jakarta</p>
+    <button onclick="installApp()" class="w-full gold-bg text-black py-3 rounded-full font-extrabold mt-3 text-sm">📱 Install ke Home Screen</button>
+    <p class="text-[11px] text-white/30 font-semibold mt-3">© DPW Hidayatullah DKI Jakarta<br>14 Desember 2026 M / 05 Rajab 1448 H • Data: Kemenag RI + Aladhan API</p>
+  </div>
+
+  <!-- BOTTOM NAV APLIKASI -->
+  <div class="card-dark rounded-full flex justify-between px-6 py-3 mt-3 sticky bottom-3">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center"><span class="text-xl">🏠</span><span class="text-[10px] font-bold text-[#FDE68A]">Beranda</span></button>
+    <button onclick="showTab('qiblat',document.querySelectorAll('.tab-btn')[0])" class="flex flex-col items-center"><span class="text-xl">🧭</span><span class="text-[10px] text-white/50">Kiblat</span></button>
+    <button onclick="showTab('quran',document.querySelectorAll('.tab-btn')[1])" class="flex flex-col items-center"><span class="text-xl">📖</span><span class="text-[10px] text-white/50">Qur'an</span></button>
+    <button onclick="showTab('doa',document.querySelectorAll('.tab-btn')[2])" class="flex flex-col items-center"><span class="text-xl">🤲</span><span class="text-[10px] text-white/50">Doa</span></button>
+    <button onclick="showTab('info',document.querySelectorAll('.tab-btn')[4])" class="flex flex-col items-center"><span class="text-xl">👤</span><span class="text-[10px] text-white/50">DPW</span></button>
+  </div>
+</div>
+
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+let jadwalData={};
+let surahList=[
+ {no:1,nama:'Al-Fatihah',arti:'Pembukaan',ayat:7,audio:'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',teks:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾...',terjemahan:'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang...'},
+ {no:112,nama:'Al-Ikhlas',arti:'Ikhlas',ayat:4,audio:'https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3',teks:'قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾...',terjemahan:'Katakanlah: Dialah Allah, Yang Maha Esa...'},
+ {no:113,nama:'Al-Falaq',arti:'Waktu Subuh',ayat:5,audio:'https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3',teks:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾...',terjemahan:'Katakanlah: Aku berlindung kepada Tuhan subuh...'},
+ {no:114,nama:'An-Nas',arti:'Manusia',ayat:6,audio:'https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3',teks:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾...',terjemahan:'Katakanlah: Aku berlindung kepada Tuhan manusia...'},
+ {no:36,nama:'Yasin',arti:'Yasin',ayat:83,audio:'https://cdn.islamic.network/quran/audio/128/ar.alafasy/36.mp3',teks:'يس ﴿١﴾ وَالْقُرْآنِ الْحَكِيمِ ﴿٢﴾...',terjemahan:'Yasin. Demi Al-Qur\'an yang penuh hikmah...'},
+ {no:67,nama:'Al-Mulk',arti:'Kerajaan',ayat:30,audio:'https://cdn.islamic.network/quran/audio/128/ar.alafasy/67.mp3',teks:'تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ...',terjemahan:'Maha Suci Allah yang di tangan-Nya kerajaan...'},
+ {no:18,nama:'Al-Kahfi',arti:'Penghuni Gua',ayat:110,audio:'https://cdn.islamic.network/quran/audio/128/ar.alafasy/18.mp3',teks:'الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ...',terjemahan:'Segala puji bagi Allah yang telah menurunkan Kitab...'},
+];
+async function loadJadwal(){
+  try{
+    let res=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=Jakarta&country=Indonesia&method=20`);
+    let json=await res.json(); let t=json.data.timings; jadwalData=t;
+    let list=[{nama:'Subuh',waktu:t.Fajr,icon:'🌅'},{nama:'Dzuhur',waktu:t.Dhuhr,icon:'☀️'},{nama:'Ashar',waktu:t.Asr,icon:'🌤️'},{nama:'Maghrib',waktu:t.Maghrib,icon:'🌇'},{nama:'Isya',waktu:t.Isha,icon:'🌙'}];
+    document.getElementById('jadwalList').innerHTML=list.map(s=>`<div id="row-${s.nama}" class="flex justify-between items-center bg-white/[0.05] border border-white/10 rounded-xl px-3 py-2.5"><span class="font-bold text-sm text-white">${s.icon} ${s.nama}</span><span class="font-extrabold text-white">${s.waktu.slice(0,5)} WIB</span></div>`).join('');
+    document.getElementById('imsakText').textContent=t.Imsak.slice(0,5);
+    document.getElementById('terbitText').textContent=t.Sunrise.slice(0,5);
+    renderChecklist(list); updateCountdown();
+  }catch(e){
+    let fallback={Fajr:'04:20',Dhuhr:'11:53',Asr:'15:18',Maghrib:'18:05',Isha:'19:20'}; jadwalData=fallback;
+    let list=[{nama:'Subuh',waktu:'04:20',icon:'🌅'},{nama:'Dzuhur',waktu:'11:53',icon:'☀️'},{nama:'Ashar',waktu:'15:18',icon:'🌤️'},{nama:'Maghrib',waktu:'18:05',icon:'🌇'},{nama:'Isya',waktu:'19:20',icon:'🌙'}];
+    document.getElementById('jadwalList').innerHTML=list.map(s=>`<div id="row-${s.nama}" class="flex justify-between items-center bg-white/[0.05] border border-white/10 rounded-xl px-3 py-2.5"><span class="font-bold text-sm text-white">${s.icon} ${s.nama}</span><span class="font-extrabold text-white">${s.waktu} WIB</span></div>`).join('');
+    renderChecklist(list); updateCountdown();
+  }
+}
+function updateCountdown(){
+  if(!jadwalData.Fajr) return;
+  let now=new Date();
+  let urutan=[['Subuh',jadwalData.Fajr],['Dzuhur',jadwalData.Dhuhr],['Ashar',jadwalData.Asr],['Maghrib',jadwalData.Maghrib],['Isya',jadwalData.Isha]];
+  let next=null;
+  for(let [nama,w] of urutan){ let d=new Date(); d.setHours(parseInt(w.slice(0,2)),parseInt(w.slice(3,5)),0,0); if(d>now){ next={nama,d}; break; } }
+  if(!next){ let d=new Date(); d.setDate(d.getDate()+1); d.setHours(parseInt(jadwalData.Fajr.slice(0,2)),parseInt(jadwalData.Fajr.slice(3,5)),0,0); next={nama:'Subuh',d}; }
+  document.getElementById('nextSholat').textContent=next.nama+' • '+String(next.d.getHours()).padStart(2,'0')+':'+String(next.d.getMinutes()).padStart(2,'0')+' WIB';
+  document.querySelectorAll('[id^="row-"]').forEach(el=>el.classList.remove('sholat-active'));
+  let row=document.getElementById('row-'+next.nama); if(row) row.classList.add('sholat-active');
+  let diff=next.d-now; let h=Math.floor(diff/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+  document.getElementById('countdown').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);
+function putarAdzan(){ document.getElementById('audioAdzan').play(); }
+function bacaDoa(t){ if('speechSynthesis' in window){ let u=new SpeechSynthesisUtterance(t); u.lang='id-ID'; speechSynthesis.speak(u); } }
+function hitungDzikir(btn){ let span=btn.querySelector('span'); let n=parseInt(span.textContent)+1; if(n>33) n=1; span.textContent=n; }
+function showTab(id,btn){ document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden')); let el=document.getElementById('tab-'+id); if(el){ el.classList.remove('hidden'); el.scrollIntoView({behavior:'smooth'}); } if(btn){ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('tab-active')); btn.classList.add('tab-active'); } }
+function renderSurah(list){ document.getElementById('listSurah').innerHTML=list.map(s=>`<div onclick="bukaSurah(${s.no})" class="flex justify-between items-center bg-white/[0.05] border border-white/10 rounded-xl p-3 cursor-pointer"><div><p class="font-extrabold text-sm text-white">${s.no}. ${s.nama}</p><p class="text-[11px] text-white/50">${s.arti} • ${s.ayat} Ayat</p></div><span class="arab text-xl text-white">${s.nama}</span></div>`).join(''); }
+function filterSurah(){ let q=document.getElementById('cariSurah').value.toLowerCase(); renderSurah(surahList.filter(s=>s.nama.toLowerCase().includes(q))); }
+let surahAktif=null;
+function bukaSurah(no){ surahAktif=surahList.find(s=>s.no===no); document.getElementById('isiSurah').classList.remove('hidden'); document.getElementById('namaSurahBuka').textContent=surahAktif.no+'. '+surahAktif.nama; document.getElementById('teksSurah').textContent=surahAktif.teks; document.getElementById('artiSurah').textContent=surahAktif.terjemahan; document.getElementById('audioQuran').src=surahAktif.audio; }
+function tutupSurah(){ document.getElementById('isiSurah').classList.add('hidden'); }
+function putarMurottal(){ document.getElementById('audioQuran').play(); }
+function renderChecklist(list){ let saved=JSON.parse(localStorage.getItem('sholatHariIni')||'{}'); document.getElementById('checklistSholat').innerHTML=list.map(s=>`<label class="flex justify-between items-center bg-white/[0.05] border border-white/10 p-3 rounded-xl cursor-pointer"><span class="font-bold text-sm text-white">${s.icon} ${s.nama} • ${s.waktu.slice(0,5)} WIB</span><input type="checkbox" ${saved[s.nama]?'checked':''} onchange="toggleSholat('${s.nama}',this.checked)" class="w-5 h-5 accent-[#FDE68A]"></label>`).join(''); updateProgressSholat(); }
+function toggleSholat(nama,checked){ let saved=JSON.parse(localStorage.getItem('sholatHariIni')||'{}'); saved[nama]=checked; localStorage.setItem('sholatHariIni',JSON.stringify(saved)); updateProgressSholat(); }
+function updateProgressSholat(){ let saved=JSON.parse(localStorage.getItem('sholatHariIni')||'{}'); let done=Object.values(saved).filter(Boolean).length; document.getElementById('progressSholat').textContent=done+' / 5 Sholat'; document.getElementById('barSholat').style.width=(done/5*100)+'%'; }
+let deferredPrompt; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); deferredPrompt=e;});
+function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert('Di Chrome HP: titik 3 > Tambahkan ke Layar Utama'); } }
+renderSurah(surahList); loadJadwal();
+</script>
+</body>
+</html>

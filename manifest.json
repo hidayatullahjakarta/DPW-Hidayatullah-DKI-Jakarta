@@ -1,0 +1,80 @@
+
+{
+  "name": "DPW Hidayatullah DKI Jakarta - Jadwal Adzan DKI Jakarta",
+  "short_name": "Hidayatullah DKI",
+  "description": "Jadwal Adzan Wilayah DKI Jakarta - DPW Hidayatullah DKI Jakarta. Jadwal Sholat, Kiblat, Al-Qur'an, Doa & Dzikir Harian. 14 Desember 2026 / 05 Rajab 1448 H.",
+  "id": "/DPW-Hidayatullah-DKI-Jakarta/",
+  "start_url": "/DPW-Hidayatullah-DKI-Jakarta/",
+  "scope": "/DPW-Hidayatullah-DKI-Jakarta/",
+  "display": "standalone",
+  "background_color": "#0A0F0D",
+  "theme_color": "#0A0F0D",
+  "orientation": "portrait",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["lifestyle", "education", "reference", "books"],
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Jadwal Adzan DKI Jakarta - DPW Hidayatullah"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jadwal Adzan Hari Ini",
+      "url": "/DPW-Hidayatullah-DKI-Jakarta/",
+      "description": "Lihat jadwal adzan DKI Jakarta hari ini"
+    },
+    {
+      "name": "Arah Kiblat",
+      "url": "/DPW-Hidayatullah-DKI-Jakarta/",
+      "description": "Cek arah kiblat dari Jakarta"
+    },
+    {
+      "name": "Al-Qur'an",
+      "url": "/DPW-Hidayatullah-DKI-Jakarta/",
+      "description": "Baca Al-Qur'an Juz 30"
+    }
+  ]
+}
